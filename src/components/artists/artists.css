@@ -1,0 +1,18 @@
+.artists ul {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 50%;
+    margin: auto;
+
+    & li {
+        display: block;
+        width: 100%;
+        cursor: pointer;
+
+        & a {
+            display: inline-block;
+            width: 100%;
+        }
+    }
+}

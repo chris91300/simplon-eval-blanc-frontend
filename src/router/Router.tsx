@@ -6,7 +6,6 @@ import NotFoundPage from "../pages/NotFoundPage";
 
 
 export default function Router() {
-    console.log("on appel router")
     return (
         <BrowserRouter>
             <Routes>
