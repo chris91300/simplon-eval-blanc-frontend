@@ -1,6 +1,15 @@
+import Artists from "../components/artists/Artists";
+
 
 
 
 export default function ListOfArtistsPage() {
-    return <h1>ARTISTES</h1>
+
+
+    return (
+        <main>
+            <h1>ARTISTES</h1>
+            <Artists />
+        </main>
+    )
 }
