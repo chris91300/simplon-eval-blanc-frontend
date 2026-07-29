@@ -1,0 +1,40 @@
+@startuml
+
+
+
+actor "utilisateur connecté" as userConnected
+actor utilisateur as user
+actor admin
+
+userConnected -up--|> user
+admin -up--|> userConnected
+
+package API {
+
+    usecase "demander artistes" as getArtistes
+    usecase "rechercher artiste" as rechercheArtiste
+    usecase "demander artiste" as getArtiste
+    usecase "ajouter artiste à favoris" as addArtisteToFavoris
+    usecase "ajouter album à ma liste" as addToAlbumList
+    usecase "ajouter artiste" as createArtiste
+    usecase "ajouter album" as createAlbum
+   
+    getArtistes -[hidden]d- rechercheArtiste
+    rechercheArtiste -[hidden]d- getArtiste
+    getArtiste -[hidden]d- addArtisteToFavoris
+    addArtisteToFavoris -[hidden]d- addToAlbumList
+    addToAlbumList -[hidden]d- createArtiste
+    createArtiste -[hidden]d- createAlbum
+}
+
+
+
+user -> getArtistes
+user -> rechercheArtiste
+user -> getArtiste
+userConnected -> addArtisteToFavoris
+userConnected -> addToAlbumList
+admin -> createArtiste
+admin -> createAlbum
+
+@enduml
